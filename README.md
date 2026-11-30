@@ -1,3 +1,13 @@
+# Книга контактів (HW-36)
+
+У проєкті налаштовано ресурс MockAPI для цього домашнього завдання.
+Виконай npm ci та npm start. Для іншого ресурсу задай REACT_APP_CONTACTS_URL у .env.local.
+
+
+Для GitHub Pages обери гілку gh-pages та папку / (root) у Settings → Pages після виконання workflow. За потреби URL можна змінити через змінну REACT_APP_CONTACTS_URL у Settings → Secrets and variables → Actions → Variables.
+
+## Шаблон GoIT
+
 # React homework template
 
 Цей проект був створений за допомогою

@@ -1,0 +1,22 @@
+.list {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+  padding: 0.75rem 1rem;
+  background: white;
+  border: 1px solid #dce5e0;
+  border-radius: 0.75rem;
+}
+
+.empty {
+  color: #53665f;
+}

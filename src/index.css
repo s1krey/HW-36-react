@@ -1,15 +1,34 @@
-@import-normalize; /* bring in normalize.css styles */
+@import-normalize;
+
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: #eff5f1;
+  color: #182d26;
+  font: 1rem/1.5 system-ui, sans-serif;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+input, button {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #a5b6af;
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.75rem;
+}
+
+input {
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid #168065;
+  outline-offset: 2px;
 }

@@ -1,0 +1,14 @@
+.page {
+  width: min(100% - 2rem, 36rem);
+  margin: 3rem auto;
+}
+
+.page h1 {
+  font-size: clamp(2rem, 7vw, 3rem);
+  margin: 0 0 1.5rem;
+  letter-spacing: -0.04em;
+}
+
+.page section {
+  margin-top: 2rem;
+}
