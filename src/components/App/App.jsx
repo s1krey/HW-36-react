@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchContacts } from '../../redux/operations';
+import { selectVisibleContacts } from '../../redux/store';
 import { ContactForm } from '../ContactForm/ContactForm';
 import { ContactList } from '../ContactList/ContactList';
 import { Filter } from '../Filter/Filter';
@@ -8,12 +9,8 @@ import styles from './App.module.css';
 
 export function App() {
   const dispatch = useDispatch();
-  const { items, isLoading, error } = useSelector(state => state.contacts);
-  const filter = useSelector(state => state.filter);
-  const query = filter.trim().toLowerCase();
-  const visibleContacts = items.filter(contact =>
-    contact.name.toLowerCase().includes(query)
-  );
+  const { isLoading, error } = useSelector(state => state.contacts);
+  const visibleContacts = useSelector(selectVisibleContacts);
 
   useEffect(() => {
     dispatch(fetchContacts());

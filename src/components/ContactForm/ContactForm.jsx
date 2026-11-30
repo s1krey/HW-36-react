@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addContact } from '../../redux/operations';
+import { selectContacts } from '../../redux/store';
 import styles from './ContactForm.module.css';
 
 export function ContactForm() {
   const dispatch = useDispatch();
-  const { items: contacts, isLoading } = useSelector(state => state.contacts);
+  const contacts = useSelector(selectContacts);
+  const isLoading = useSelector(state => state.contacts.isLoading);
   const [error, setError] = useState('');
 
   async function handleSubmit(event) {

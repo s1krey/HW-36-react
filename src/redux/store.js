@@ -1,21 +1,17 @@
-import { configureStore, createSlice, isAnyOf } from '@reduxjs/toolkit';
+import { configureStore, createEntityAdapter, createSelector, createSlice, isAnyOf } from '@reduxjs/toolkit';
 import { addContact, deleteContact, fetchContacts } from './operations';
+
+const contactsAdapter = createEntityAdapter();
 
 const contactsSlice = createSlice({
   name: 'contacts',
-  initialState: { items: [], isLoading: false, error: null },
+  initialState: contactsAdapter.getInitialState({ isLoading: false, error: null }),
   reducers: {},
   extraReducers: builder => {
     builder
-      .addCase(fetchContacts.fulfilled, (state, { payload }) => {
-        state.items = payload;
-      })
-      .addCase(addContact.fulfilled, (state, { payload }) => {
-        state.items.push(payload);
-      })
-      .addCase(deleteContact.fulfilled, (state, { payload }) => {
-        state.items = state.items.filter(contact => contact.id !== payload);
-      })
+      .addCase(fetchContacts.fulfilled, contactsAdapter.setAll)
+      .addCase(addContact.fulfilled, contactsAdapter.addOne)
+      .addCase(deleteContact.fulfilled, contactsAdapter.removeOne)
       .addMatcher(
         isAnyOf(fetchContacts.pending, addContact.pending, deleteContact.pending),
         state => {
@@ -51,3 +47,17 @@ export const { setFilter } = filterSlice.actions;
 export const store = configureStore({
   reducer: { contacts: contactsSlice.reducer, filter: filterSlice.reducer },
 });
+
+export const { selectAll: selectContacts } = contactsAdapter.getSelectors(
+  state => state.contacts
+);
+
+export const selectVisibleContacts = createSelector(
+  [selectContacts, state => state.filter],
+  (contacts, filter) => {
+    const query = filter.trim().toLowerCase();
+    return query
+      ? contacts.filter(contact => contact.name.toLowerCase().includes(query))
+      : contacts;
+  }
+);
